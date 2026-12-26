@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LIFE OS — Personal life and study dashboard">
+<title>LIFE OS | Personal Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3.9.0">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#home" data-page="home"><span class="brand-mark">L</span><span><b>LIFE OS</b><small data-i18n="personalSystem">PERSONAL SYSTEM</small></span></a>
+    <div class="account"><div class="avatar" id="sideAvatar">L</div><div class="account-text"><b id="sideName">LIFE OS</b><small data-i18n="myWorkspace">فضای شخصی من</small></div><span class="status-dot"></span></div>
+    <div class="nav-caption" data-i18n="menu">MENU</div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="home"><span class="nav-ico">⌂</span><span data-i18n="home">خانه</span></button>
+      <button class="nav-item" data-page="tasks"><span class="nav-ico">✓</span><span data-i18n="tasks">وظایف</span><em id="taskBadge">0</em></button>
+      <button class="nav-item" data-page="calendar"><span class="nav-ico">▦</span><span data-i18n="calendar">تقویم</span></button>
+      <button class="nav-item" data-page="goals"><span class="nav-ico">◎</span><span data-i18n="goals">اهداف</span></button>
+      <button class="nav-item" data-page="notes"><span class="nav-ico">▤</span><span data-i18n="notes">یادداشت‌ها</span></button>
+      <button class="nav-item" data-page="planner"><span class="nav-ico">✧</span><span data-i18n="planStudio">ساخت برنامه</span></button>
+      <button class="nav-item" data-page="tools"><span class="nav-ico">◷</span><span data-i18n="tools">ابزارها</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="nav-caption" data-i18n="personalize">شخصی‌سازی</div>
+      <button class="nav-item" data-page="settings"><span class="nav-ico">⚙</span><span data-i18n="settings">تنظیمات</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span data-i18n="workspace">فضای کار</span><i>/</i><b id="currentPage">خانه</b></div>
+      <div class="top-actions">
+        <span class="date-chip" id="todayDate"></span>
+        <button class="icon-btn" id="reloadBtn" title="Reload" aria-label="Reload">↻</button>
+        <button class="icon-btn" id="themeBtn" title="Theme" aria-label="Theme">◐</button>
+        <button class="profile-btn" data-page="settings"><span class="avatar small" id="topAvatar">L</span><b id="topName">LIFE OS</b><span>⌄</span></button>
+      </div>
+    </header>
+
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span><span data-i18n="personalDashboard">داشبورد شخصی</span></div>
+          <h1><span data-i18n="hello">سلام، خوش آمدی</span><span id="helloName"></span></h1>
+          <p id="helloMotto" data-i18n="welcomeLine">اینجا مرکز فرماندهی روزهای توست؛ برنامه‌ریزی کن، یاد بگیر و پیشرفتت را ببین.</p>
+          <div class="hero-actions">
+            <button class="btn primary" data-page="tasks"><span>＋</span><span data-i18n="newTask">وظیفه جدید</span></button>
+            <button class="btn glass" data-page="calendar"><span>▦</span><span data-i18n="openCalendar">باز کردن تقویم</span></button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="core">L<span>OS</span></div><i class="spark s1">✦</i><i class="spark s2">✧</i></div>
+        <div class="hero-foot"><span data-i18n="yourDay">روز تو، با برنامه تو</span><b id="heroDate"></b></div>
+      </div>
+
+      <div class="section-head"><div><span class="eyebrow" data-i18n="overview">OVERVIEW</span><h2 data-i18n="atGlance">نمای کلی عملکرد</h2></div><span class="section-note" data-i18n="liveSummary">خلاصه زنده فعالیت‌ها</span></div>
+      <div class="stats">
+        <article class="stat stat-purple"><div class="stat-top"><span data-i18n="tasksCompleted">وظایف انجام‌شده</span><i>✓</i></div><strong id="statTasks">0/0</strong><small data-i18n="taskProgress">پیشرفت وظایف</small><div class="stat-line"><span id="taskBar"></span></div></article>
+        <article class="stat stat-blue"><div class="stat-top"><span data-i18n="activeGoals">اهداف فعال</span><i>◎</i></div><strong id="statGoals">0</strong><small data-i18n="goalsInProgress">هدف در حال پیگیری</small><div class="stat-line"><span id="goalBar"></span></div></article>
+        <article class="stat stat-green"><div class="stat-top"><span data-i18n="notesSaved">یادداشت‌ها</span><i>▤</i></div><strong id="statNotes">0</strong><small data-i18n="ideasCollected">ایده‌های ثبت‌شده</small><div class="stat-line"><span id="noteBar"></span></div></article>
+        <article class="stat stat-orange"><div class="stat-top"><span data-i18n="overallProgress">پیشرفت کلی</span><i>↗</i></div><strong id="statOverall">0%</strong><small data-i18n="keepMoving">قدم‌های کوچک، نتیجه بزرگ</small><div class="stat-line"><span id="overallBar"></span></div></article>
+      </div>
+
+      <div class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">ANALYTICS</span><h3 data-i18n="taskChartTitle">نمودار دایره‌ای وظایف</h3></div><span class="section-note" data-i18n="taskChartSubtitle">درصد انجام کارها</span></div><div class="donut-wrap"><div class="donut-chart" id="taskDonut" role="img" aria-label="نمودار پیشرفت وظایف"><div class="donut-center"><strong id="donutPercent">0%</strong><small data-i18n="chartDone">انجام‌شده</small></div></div><div class="donut-legend"><div><i class="legend-done"></i><span data-i18n="chartDone">انجام‌شده</span><b id="donutDone">0</b></div><div><i class="legend-pending"></i><span data-i18n="chartPending">باقی‌مانده</span><b id="donutPending">0</b></div><div><i class="legend-total"></i><span data-i18n="chartTotal">مجموع وظایف</span><b id="donutTotal">0</b></div></div></div></div>
+
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-head"><div><span class="eyebrow" data-i18n="todayPlan">TODAY</span><h3 data-i18n="todaysFocus">تمرکز امروز</h3></div><button class="link-btn" data-page="tasks" data-i18n="seeAll">مشاهده همه</button></div>
+          <div id="todayTasks" class="task-preview"></div>
+          <button class="add-row" data-page="tasks">＋ <span data-i18n="addTask">افزودن وظیفه</span></button>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><span class="eyebrow" data-i18n="longTerm">LONG TERM</span><h3 data-i18n="yourGoals">اهداف تو</h3></div><button class="link-btn" data-page="goals" data-i18n="manage">مدیریت</button></div>
+          <div id="goalPreview"></div>
+          <button class="add-row" data-page="goals">＋ <span data-i18n="addGoal">افزودن هدف</span></button>
+        </article>
+      </div>
+
+      <div class="quick-grid">
+        <button class="quick-card q1" data-page="tasks"><span class="quick-icon">✓</span><b data-i18n="planTasks">برنامه‌ریزی وظایف</b><small data-i18n="planTasksSub">اولویت‌ها و زمان‌بندی</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card q2" data-page="calendar"><span class="quick-icon">▦</span><b data-i18n="calendarEvents">تقویم و مناسبت‌ها</b><small data-i18n="calendarEventsSub">قرارها و رویدادهای مهم</small><span class="quick-arrow">↗</span></button>
+        <button class="quick-card q3" data-page="goals"><span class="quick-icon">◎</span><b data-i18n="trackGoals">پیگیری اهداف</b><small data-i18n="trackGoalsSub">پیشرفت قدم‌به‌قدم</small><span class="quick-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="tasks">
+      <div class="page-title"><div><span class="eyebrow" data-i18n="organize">ORGANIZE</span><h1 data-i18n="tasksTitle">وظایف من</h1><p data-i18n="tasksSub">کارهایت را با اولویت و زمان مشخص ثبت کن.</p></div><span class="count-pill" id="taskCount">0</span></div>
+      <article class="panel form-panel">
+        <div class="panel-head"><div><span class="eyebrow" data-i18n="create">CREATE</span><h3 data-i18n="createTask">ثبت وظیفه جدید</h3></div><span class="form-symbol">＋</span></div>
+        <form id="taskForm" class="entry-form">
+          <label class="wide"><span data-i18n="taskName">عنوان وظیفه</span><input id="taskText" required maxlength="120" data-placeholder="taskPlaceholder" placeholder="مثلاً مطالعه فصل علوم"></label>
+          <label><span data-i18n="priority">اولویت</span><select id="taskPriority"><option value="high" data-i18n="high">بالا</option><option value="medium" selected data-i18n="medium">متوسط</option><option value="low" data-i18n="low">پایین</option></select></label>
+          <label><span data-i18n="dueDate">تاریخ انجام</span><input id="taskDate" type="date"></label>
+          <label><span data-i18n="time">ساعت</span><input id="taskTime" type="time"></label>
+          <button class="btn primary submit-btn" type="submit">＋ <span data-i18n="saveTask">ثبت وظیفه</span></button>
+        </form>
+      </article>
+      <div class="list-heading"><h3 data-i18n="yourTaskList">فهرست وظایف</h3><span id="taskSummary"></span></div>
+      <div id="taskList" class="stack-list"></div>
+      <section class="weekly-timetable panel" aria-label="جدول برنامه هفتگی قابل ویرایش">
+        <div class="weekly-board-head"><div><span class="eyebrow">WEEKLY TIMETABLE</span><h2 data-i18n="weeklyTableTitle">جدول هفتگی قابل ویرایش</h2><p data-i18n="weeklyTableHint">روی هر خانه بزن تا برنامه همان روز و ساعت را ثبت یا ویرایش کنی. اطلاعات این جدول ذخیره می‌شود.</p></div><div class="timetable-tools"><button class="btn secondary" id="clearWeeklySchedule" type="button" data-i18n="clearTable">پاک‌کردن جدول</button></div></div>
+        <div class="timetable-legend"><span><i class="legend-dot dot-violet"></i><span data-i18n="registeredPlan">برنامه ثبت‌شده</span></span><span><i class="legend-dot dot-empty"></i><span data-i18n="emptySlot">خانه خالی</span></span><span class="weekly-board-tip" data-i18n="weeklyClickTip">برای افزودن یا ویرایش، روی یک بازه زمانی کلیک کن.</span></div>
+        <div class="weekly-layout">
+          <aside class="weekly-insights" id="weeklyInsights" aria-live="polite"></aside>
+          <div class="weekly-calendar-scroll"><div class="weekly-calendar-board" id="weeklyCalendarBoard"></div></div>
+        </div>
+        <details class="legacy-timetable-details"><summary data-i18n="classicTableView">نمای جدولی ساده</summary><div class="timetable-scroll"><table class="weekly-timetable-grid" id="weeklyTimetableGrid"></table></div></details>
+      </section>
+      <section class="weekly-board-wrap" aria-label="برنامه هفتگی وظایف">
+        <div class="weekly-board-head"><div><span class="eyebrow">WEEKLY VIEW</span><h2 data-i18n="weeklyTasksTitle">برنامه هفتگی وظایف</h2><p data-i18n="weeklyTasksHint">وظایفی که برای هر روز و ساعت ثبت کرده‌ای، اینجا نمایش داده می‌شوند.</p></div><div class="week-nav"><button class="btn secondary" id="prevWeek" type="button" aria-label="هفته قبل">‹</button><button class="btn secondary" id="thisWeek" type="button" data-i18n="thisWeek">این هفته</button><button class="btn secondary" id="nextWeek" type="button" aria-label="هفته بعد">›</button></div></div>
+        <div id="weeklyRange" class="weekly-range"></div>
+        <div id="weeklyTaskGrid" class="weekly-task-grid"></div>
+      </section>
+    </section>
+
+    <div class="schedule-modal-backdrop" id="scheduleModal" hidden>
+      <form class="schedule-modal panel" id="scheduleCellForm">
+        <div class="panel-head"><div><span class="eyebrow">EDIT TIME SLOT</span><h3 id="scheduleModalTitle" data-i18n="slotTitle">ثبت برنامه</h3></div><button class="icon-btn" type="button" id="closeScheduleModal" aria-label="بستن">×</button></div>
+        <p class="muted" id="scheduleModalHint">عنوان برنامه را وارد کن.</p>
+        <label class="schedule-modal-field"><span>عنوان کار یا برنامه</span><input id="scheduleCellText" maxlength="100" placeholder="مثلاً مطالعه ریاضی"></label>
+        <div class="schedule-modal-row"><label><span data-i18n="priority">اولویت</span><select id="scheduleCellPriority"><option value="high" data-i18n="high">بالا</option><option value="medium" selected data-i18n="medium">متوسط</option><option value="low" data-i18n="low">پایین</option></select></label><label><span data-i18n="color">رنگ</span><select id="scheduleCellColor"><option value="#9b8cff" data-i18n="colorPurple">بنفش</option><option value="#59a5ff" data-i18n="colorBlue">آبی</option><option value="#42d6b0" data-i18n="colorGreen">سبز</option><option value="#ffad66" data-i18n="colorOrange">نارنجی</option><option value="#f07fbd" data-i18n="colorPink">صورتی</option><option value="#4bc9dd" data-i18n="colorCyan">فیروزه‌ای</option><option value="#ff647c" data-i18n="colorRed">قرمز</option><option value="#e8b84a" data-i18n="colorYellow">زرد</option><option value="#8bd45b" data-i18n="colorLime">لیمویی</option><option value="#8b9cff" data-i18n="colorIndigo">نیلی</option></select></label></div>
+        <div class="schedule-modal-actions"><button class="btn primary" type="submit" data-i18n="slotSave">ذخیره خانه</button><button class="btn secondary" type="button" id="deleteScheduleCell" data-i18n="slotDelete">حذف این خانه</button><button class="btn secondary" type="button" id="cancelScheduleModal" data-i18n="cancel">انصراف</button></div>
+      </form>
+    </div>
+
+    <section class="page" id="goals">
+      <div class="page-title"><div><span class="eyebrow" data-i18n="future">FUTURE</span><h1 data-i18n="goalsTitle">اهداف من</h1><p data-i18n="goalsSub">هدف‌ها را تعریف کن و میزان پیشرفت را ثبت کن.</p></div><span class="count-pill" id="goalCount">0</span></div>
+      <article class="panel form-panel">
+        <div class="panel-head"><div><span class="eyebrow" data-i18n="create">CREATE</span><h3 data-i18n="createGoal">ثبت هدف جدید</h3></div><span class="form-symbol">◎</span></div>
+        <form id="goalForm" class="entry-form">
+          <label class="wide"><span data-i18n="goalName">عنوان هدف</span><input id="goalText" required maxlength="120" data-placeholder="goalPlaceholder" placeholder="مثلاً یادگیری برنامه‌نویسی"></label>
+          <label><span data-i18n="priority">اولویت</span><select id="goalPriority"><option value="high" data-i18n="high">بالا</option><option value="medium" selected data-i18n="medium">متوسط</option><option value="low" data-i18n="low">پایین</option></select></label>
+          <label><span data-i18n="targetDate">تاریخ هدف</span><input id="goalDate" type="date"></label>
+          <label><span data-i18n="time">ساعت</span><input id="goalTime" type="time"></label>
+          <button class="btn primary submit-btn" type="submit">＋ <span data-i18n="saveGoal">ثبت هدف</span></button>
+        </form>
+      </article>
+      <div class="list-heading"><h3 data-i18n="yourGoals">اهداف تو</h3><span data-i18n="updateProgress">درصد پیشرفت را هر زمان تغییر بده</span></div>
+      <div id="goalList" class="stack-list"></div>
+    </section>
+
+    <section class="page" id="calendar">
+      <div class="page-title"><div><span class="eyebrow" data-i18n="schedule">SCHEDULE</span><h1 data-i18n="calendarTitle">تقویم و رویدادها</h1><p data-i18n="calendarSub">تقویم را با زبان و نوع تاریخ دلخواهت ببین.</p></div><label class="calendar-select"><span data-i18n="calendarType">نوع تقویم</span><select id="calendarType"><option value="persian" data-i18n="solar">شمسی</option><option value="gregory" data-i18n="gregorian">میلادی</option><option value="chinese" data-i18n="chinese">چینی</option></select></label></div>
+      <div class="calendar-layout">
+        <article class="panel calendar-panel">
+          <div class="calendar-top"><button class="icon-btn" id="prevMonth">‹</button><div><h2 id="monthTitle"></h2><p id="selectedDateText"></p></div><button class="icon-btn" id="nextMonth">›</button></div>
+          <div class="weekdays" id="weekdays"></div><div class="days" id="days"></div>
+          <div class="legend"><span><i class="legend-task"></i><span data-i18n="task">وظیفه</span></span><span><i class="legend-event"></i><span data-i18n="event">رویداد</span></span></div>
+        </article>
+        <article class="panel event-panel">
+          <div class="panel-head"><div><span class="eyebrow" data-i18n="addToCalendar">ADD TO CALENDAR</span><h3 data-i18n="newEvent">ثبت مناسبت یا مراسم</h3></div><span class="form-symbol">✦</span></div>
+          <form id="eventForm" class="event-form">
+            <label><span data-i18n="eventName">عنوان رویداد</span><input id="eventText" required maxlength="120" data-placeholder="eventPlaceholder" placeholder="نام مناسبت یا مراسم"></label>
+            <label><span data-i18n="eventCategory">دسته‌بندی</span><select id="eventKind"><option value="official" data-i18n="official">مناسبت رسمی</option><option value="personal" data-i18n="personal">شخصی</option><option value="school" data-i18n="school">مدرسه و آموزش</option></select></label>
+            <label><span data-i18n="eventDate">تاریخ رویداد</span><input id="eventDate" type="date" required></label>
+            <label><span data-i18n="time">ساعت</span><input id="eventTime" type="time"></label>
+            <button class="btn primary full" type="submit" data-i18n="saveEvent">ثبت رویداد</button>
+          </form>
+          <div class="list-heading compact"><h3 data-i18n="selectedDay">برنامه روز انتخاب‌شده</h3></div><div id="dayEvents" class="day-events"></div>
+        </article>
+      </div>
+      <p class="privacy-note" data-i18n="calendarNote">تاریخ‌ها در داده‌ها به‌صورت استاندارد ذخیره می‌شوند و فقط شیوه نمایش آن‌ها تغییر می‌کند.</p>
+    </section>
+
+    <section class="page" id="notes">
+      <div class="page-title"><div><span class="eyebrow" data-i18n="captureIdeas">CAPTURE IDEAS</span><h1 data-i18n="notesTitle">یادداشت‌ها</h1><p data-i18n="notesSub">ایده‌ها و نکته‌های مهم را یک‌جا نگه دار.</p></div><span class="count-pill" id="noteCount">0</span></div>
+      <article class="panel note-editor"><form id="noteForm"><label><span data-i18n="newNote">یادداشت تازه</span><textarea id="noteText" rows="4" maxlength="2000" data-placeholder="notePlaceholder" placeholder="ایده یا یادآوری خودت را بنویس..."></textarea></label><div class="note-actions"><small data-i18n="localStorageNote">یادداشت‌ها روی همین دستگاه ذخیره می‌شوند.</small><button class="btn primary" type="submit" data-i18n="saveNote">ذخیره یادداشت</button></div></form></article>
+      <div id="noteList" class="notes-grid"></div>
+    </section>
+
+    <section class="page" id="planner">
+      <div class="page-title"><div><span class="eyebrow">PLAN STUDIO</span><h1 data-i18n="planStudio">استودیو ساخت برنامه</h1><p data-i18n="plannerIntro">برنامه روزانه یا هفتگی خودت را بساز و به PDF رنگی تبدیل کن.</p></div><span class="count-pill">PDF</span></div>
+      <article class="panel form-panel planner-form-panel">
+        <div class="panel-head"><div><span class="eyebrow">NEW PLAN</span><h3 data-i18n="newPlan">ساخت برنامه تازه</h3></div><span class="form-symbol">✧</span></div>
+        <div class="entry-form planner-controls">
+          <label><span data-i18n="planTitle">عنوان برنامه</span><input id="planTitle" maxlength="70" data-placeholder="planTitlePlaceholder" placeholder="مثلاً برنامه هفتگی من"></label>
+          <label><span data-i18n="planType">نوع برنامه</span><select id="planType"><option value="daily" data-i18n="dailyPlan">برنامه روزانه</option><option value="weekly" data-i18n="weeklyPlan">برنامه هفتگی</option></select></label>
+          <label><span data-i18n="planDate">تاریخ برنامه (اختیاری)</span><input id="planDate" type="date"></label>
+        </div>
+        <div class="planner-add-row"><label><span data-i18n="taskTitle">عنوان کار</span><input id="planTaskText" maxlength="120" data-placeholder="planTaskPlaceholder" placeholder="مثلاً مطالعه ریاضی"></label><label><span data-i18n="day">روز</span><select id="planDay"><option value="شنبه" data-day="شنبه">شنبه</option><option value="یکشنبه" data-day="یکشنبه">یکشنبه</option><option value="دوشنبه" data-day="دوشنبه">دوشنبه</option><option value="سه‌شنبه" data-day="سه‌شنبه">سه‌شنبه</option><option value="چهارشنبه" data-day="چهارشنبه">چهارشنبه</option><option value="پنجشنبه" data-day="پنجشنبه">پنجشنبه</option><option value="جمعه" data-day="جمعه">جمعه</option></select></label><label><span data-i18n="time">ساعت</span><input id="planTime" type="time"></label><label><span data-i18n="priority">اولویت</span><select id="planPriority"><option value="high" data-i18n="high">زیاد</option><option value="medium" selected data-i18n="medium">متوسط</option><option value="low" data-i18n="low">کم</option></select></label><label><span data-i18n="color">رنگ</span><select id="planColor"><option value="#8b7cf6" data-i18n="colorPurple">بنفش</option><option value="#3998f5" data-i18n="colorBlue">آبی</option><option value="#20b88a" data-i18n="colorGreen">سبز</option><option value="#f39a45" data-i18n="colorOrange">نارنجی</option><option value="#e66ba8" data-i18n="colorPink">صورتی</option><option value="#19aebe" data-i18n="colorCyan">فیروزه‌ای</option><option value="#ff647c" data-i18n="colorRed">قرمز</option><option value="#e8b84a" data-i18n="colorYellow">زرد</option><option value="#8bd45b" data-i18n="colorLime">لیمویی</option><option value="#8b9cff" data-i18n="colorIndigo">نیلی</option></select></label><button class="btn primary" id="addPlanItem" type="button" data-i18n="addItem">＋ افزودن کار</button></div>
+        <div class="planner-preview-head"><h3 data-i18n="planItems">کارهای برنامه</h3><span id="planItemCount">۰ کار</span></div>
+        <div id="planItems" class="plan-items"><div class="empty"><b>هنوز کاری اضافه نشده</b>از فرم بالا کارهای برنامه‌ات را وارد کن.</div></div>
+        <div class="planner-actions"><button class="btn primary" id="downloadPlanPdf" type="button" data-i18n="getPdf">↓ دریافت PDF رنگی</button><button class="btn secondary" id="clearPlan" type="button" data-i18n="clearPlan">پاک‌کردن و ساخت برنامه جدید</button></div>
+        <p class="privacy-note" data-i18n="plannerNote">این برنامه فقط در همین استودیو و تا زمان خروجی گرفتن نگه داشته می‌شود و به داشبورد یا فهرست وظایف اضافه نمی‌شود. برای PDF، پنجره چاپ باز می‌شود؛ گزینه Save as PDF را انتخاب کن.</p>
+      </article>
+    </section>
+
+    <section class="page" id="tools">
+      <div class="page-title"><div><span class="eyebrow">FOCUS TOOLS</span><h1 data-i18n="toolsTitle">ابزارهای تمرکز</h1><p data-i18n="toolsSub">زمان را مدیریت کن و یادآورهایت را از دست نده.</p></div></div>
+      <div class="tools-grid">
+        <article class="panel timer-panel">
+          <div class="panel-head"><div><span class="eyebrow">FOCUS TIMER</span><h3 data-i18n="timerTitle">تایمر تمرکز</h3></div><span class="form-symbol">◷</span></div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-presets"><button class="btn secondary" data-timer-preset="5">5 min</button><button class="btn secondary" data-timer-preset="15">15 min</button><button class="btn secondary" data-timer-preset="25">25 min</button><button class="btn secondary" data-timer-preset="50">50 min</button></div>
+          <div class="timer-custom"><label><span data-i18n="minutes">دقیقه</span><input id="timerMinutes" type="number" min="1" max="180" value="25"></label><button class="btn secondary" id="timerSet" type="button" data-i18n="setTimer">تنظیم زمان</button></div>
+          <div class="timer-actions"><button class="btn primary" id="timerStart" type="button" data-i18n="start">شروع</button><button class="btn secondary" id="timerPause" type="button" data-i18n="pause">توقف</button><button class="btn secondary" id="timerReset" type="button" data-i18n="reset">از نو</button></div>
+          <div class="stopwatch-box"><div><span class="eyebrow">STOPWATCH</span><h3 data-i18n="stopwatch">کرنومتر</h3></div><strong id="stopwatchDisplay">00:00.0</strong><div class="timer-actions"><button class="btn primary" id="stopwatchStart" type="button" data-i18n="start">شروع</button><button class="btn secondary" id="stopwatchReset" type="button" data-i18n="reset">از نو</button></div></div>
+        </article>
+        <article class="panel reminder-panel">
+          <div class="panel-head"><div><span class="eyebrow">REMINDER CENTER</span><h3 data-i18n="reminders">یادآورها</h3></div><span class="form-symbol">♧</span></div>
+          <form id="reminderForm" class="event-form">
+            <label><span data-i18n="reminderText">عنوان یادآور</span><input id="reminderText" maxlength="120" required placeholder="مثلاً زمان مطالعه"></label>
+            <label><span data-i18n="reminderDateTime">تاریخ و ساعت یادآوری</span><input id="reminderAt" type="datetime-local" required></label>
+            <button class="btn primary full" type="submit" data-i18n="addReminder">افزودن یادآور</button>
+          </form>
+          <div class="reminder-tools"><button class="btn secondary" id="enableNotifications" type="button" data-i18n="enableNotifications">فعال‌کردن اعلان‌ها</button><span id="notificationStatus" class="muted"></span></div>
+          <div id="reminderList" class="reminder-list"></div>
+          <p class="privacy-note" data-i18n="reminderNote">برای دریافت اعلان، این صفحه باید باز باشد و اجازه اعلان مرورگر را فعال کرده باشی.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="page-title"><div><span class="eyebrow" data-i18n="customize">CUSTOMIZE</span><h1 data-i18n="settingsTitle">تنظیمات محیط</h1><p data-i18n="settingsSub">زبان، ظاهر و اطلاعات فضای شخصی‌ات را تنظیم کن.</p></div></div>
+      <div class="settings-grid">
+        <article class="panel settings-panel"><div class="panel-head"><div><span class="eyebrow" data-i18n="identity">IDENTITY</span><h3 data-i18n="profile">پروفایل</h3></div><span class="form-symbol">◉</span></div><form id="profileForm" class="event-form"><div class="profile-photo-row"><div class="profile-photo-preview" id="profilePhotoPreview">L</div><div class="profile-photo-controls"><label><span data-i18n="profilePhoto">عکس پروفایل</span><input id="profilePhoto" type="file" accept="image/*"></label><button class="btn secondary" id="removeProfilePhoto" type="button" data-i18n="removePhoto">حذف عکس</button></div></div><label><span data-i18n="displayName">نام نمایشی</span><input id="displayName" maxlength="40" data-placeholder="namePlaceholder" placeholder="نام تو"></label><label><span data-i18n="motto">جمله شخصی</span><input id="motto" maxlength="100" data-placeholder="mottoPlaceholder" placeholder="جمله‌ای کوتاه برای خودت"></label><button class="btn primary full" type="submit" data-i18n="saveChanges">ذخیره تغییرات</button></form></article>
+        <article class="panel settings-panel"><div class="panel-head"><div><span class="eyebrow" data-i18n="language">LANGUAGE</span><h3 data-i18n="interfaceLanguage">زبان رابط کاربری</h3></div><span class="form-symbol">文</span></div><label class="field"><span data-i18n="language">زبان</span><select id="language"><option value="fa">فارسی</option><option value="en">English</option><option value="zh">简体中文</option></select></label><p class="muted" data-i18n="fontHint">فونت متناسب با هر زبان به‌صورت خودکار انتخاب می‌شود.</p></article>
+        <article class="panel settings-panel"><div class="panel-head"><div><span class="eyebrow" data-i18n="appearance">APPEARANCE</span><h3 data-i18n="theme">رنگ و ظاهر</h3></div><span class="form-symbol">✳</span></div><div class="field"><span data-i18n="accent">رنگ اصلی</span><div class="swatches"><button class="swatch selected" data-accent="violet" style="--sw:#9b8cff"></button><button class="swatch" data-accent="blue" style="--sw:#59a5ff"></button><button class="swatch" data-accent="mint" style="--sw:#42d6b0"></button><button class="swatch" data-accent="orange" style="--sw:#ffad66"></button><button class="swatch" data-accent="pink" style="--sw:#f07fbd"></button><button class="swatch" data-accent="cyan" style="--sw:#4bc9dd"></button></div></div><div class="field"><span data-i18n="mode">حالت نمایش</span><div class="mode-row"><button class="mode-btn active" data-mode="dark" data-i18n="dark">تیره</button><button class="mode-btn" data-mode="light" data-i18n="light">روشن</button></div></div></article>
+        <article class="panel settings-panel"><div class="panel-head"><div><span class="eyebrow" data-i18n="yourData">YOUR DATA</span><h3 data-i18n="backup">پشتیبان‌گیری</h3></div><span class="form-symbol">⇧</span></div><p class="muted" data-i18n="backupHint">اطلاعات در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، نسخه پشتیبان بگیر.</p><div class="backup-actions"><button class="btn secondary" id="exportBtn" data-i18n="export">خروجی گرفتن</button><label class="btn secondary file-btn"><span data-i18n="import">بازیابی نسخه</span><input id="importFile" type="file" accept="application/json" hidden></label></div></article>
+      </div>
+    </section>
+    <footer class="footer"><b>LIFE OS · V3.7</b><span data-i18n="footer">یک قدم بهتر، هر روز.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js?v=3.9.0"></script>
+</body></html>
